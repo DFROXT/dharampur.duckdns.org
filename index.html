@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dharampur &amp; Valsad Tourism — Top Places, Photos, Timings &amp; Travel Guide</title>
   <meta name="description" content="Explore Dharampur &amp; Valsad, Gujarat: Wilson Hills, Lady Wilson Museum, Bilpudi &amp; Shankar Waterfalls, Tithal &amp; Nargol Beaches, Shrimad Rajchandra Ashram, Parnera Fort, and more with photos, timings, fees, and distances." />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <header>
@@ -56,7 +56,7 @@
             placeholder="Search Wilson Hills, Tithal Beach, Waterfall, Museum..."
             aria-label="Search destinations"
           />
-          <a href="#places" class="btn-primary" data-i18n="ctaExplore">Browse 18 Places</a>
+          <a href="#places" class="btn-primary" data-i18n="ctaExplore">Browse 160 Places</a>
         </div>
 
         <div class="hero-stats">
@@ -69,7 +69,7 @@
             <span data-i18n="statDist">Valsad to Dharampur</span>
           </div>
           <div class="stat">
-            <strong>18 Destinations</strong>
+            <strong>160 Destinations</strong>
             <span data-i18n="statPlaces">Hills, Falls, Beaches &amp; Temples</span>
           </div>
           <div class="stat">
@@ -271,6 +271,18 @@
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <!-- Mobile App-Style Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Quick navigation">
+    <a href="#categories"><span>Explore</span></a>
+    <a href="#places"><span>160 Places</span></a>
+    <a href="#gallery"><span>Photos</span></a>
+    <a href="#itineraries"><span>Plans</span></a>
+    <button id="mobileTripBtn" type="button"><span>Saved</span></button>
+  </nav>
+
+  <!-- Floating Back to Top -->
+  <button id="backToTopBtn" class="back-to-top hidden" type="button" aria-label="Back to top">&uarr;</button>
+
+  <script src="app.js?v=4"></script>
 </body>
 </html>

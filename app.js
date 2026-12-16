@@ -3242,7 +3242,7 @@ const I18N = {
     eyebrow: "South Gujarat • Sahyadri Hills & Arabian Coast",
     heroTitle: "Explore the Best Places in Dharampur & Valsad",
     heroDesc: "Misty Wilson Hills, cascading monsoon waterfalls in Bilpudi & Kaprada, black-sand sunsets at Tithal Beach, royal heritage at Lady Wilson Museum, and tranquil temples — complete with photos, timings, distances & travel plans.",
-    ctaExplore: "Browse 18 Places",
+    ctaExplore: "Browse 160 Places",
     statHills: "Wilson Hills Altitude",
     statDist: "Valsad to Dharampur",
     statPlaces: "Hills, Falls, Beaches & Temples",
@@ -3305,7 +3305,7 @@ const I18N = {
     eyebrow: "દક્ષિણ ગુજરાત • સહ્યાદ્રિ પર્વતો અને અરબી સમુદ્ર",
     heroTitle: "ધરમપુર અને વલસાડના શ્રેષ્ઠ પ્રવાસન સ્થળો",
     heroDesc: "વિલ્સન હિલ્સની ધુમ્મસભરી ખીણો, બિલપુડી અને કપરાડાના ધોધ, તિથલ બીચનો સૂર્યાસ્ત, લેડી વિલ્સન મ્યુઝિયમ અને શાંત મંદિરો — ફોટા, સમય, ફી અને અંતરની સંપૂર્ણ માહિતી સાથે.",
-    ctaExplore: "૧૮ સ્થળો જુઓ",
+    ctaExplore: "૧૬૦ સ્થળો જુઓ",
     statHills: "વિલ્સન હિલ્સ ઊંચાઈ",
     statDist: "વલસાડથી ધરમપુર",
     statPlaces: "હિલ્સ, ધોધ, બીચ અને મંદિરો",
@@ -3368,7 +3368,7 @@ const I18N = {
     eyebrow: "दक्षिण गुजरात • सह्याद्रि पहाड़ियाँ और अरब सागर तट",
     heroTitle: "धरमपुर और वलसाड की बेहतरीन घूमने की जगहें",
     heroDesc: "विल्सन हिल्स की धुंध भरी पहाड़ियाँ, बिलपुडी और कपराडा के झरने, तीथल बीच का सनसेट, लेडी विल्सन म्यूज़ियम और शांत मंदिर — फोटो, समय, एंट्री फीस और दूरी की पूरी जानकारी के साथ।",
-    ctaExplore: "18 जगहें देखें",
+    ctaExplore: "160 जगहें देखें",
     statHills: "विल्सन हिल्स ऊँचाई",
     statDist: "वलसाड से धरमपुर",
     statPlaces: "हिल्स, झरने, बीच और मंदिर",
@@ -3761,6 +3761,24 @@ document.addEventListener("keydown", (e) => {
     tripDrawer.classList.add("hidden");
   }
 });
+
+const mobileTripBtn = document.getElementById("mobileTripBtn");
+if (mobileTripBtn) {
+  mobileTripBtn.addEventListener("click", () => {
+    tripDrawer.classList.remove("hidden");
+    renderTripDrawer();
+  });
+}
+
+const backToTopBtn = document.getElementById("backToTopBtn");
+if (backToTopBtn) {
+  window.addEventListener("scroll", () => {
+    backToTopBtn.classList.toggle("hidden", window.scrollY < 450);
+  }, { passive: true });
+  backToTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
 
 saveTripStorage();
 renderGalleryShowcase();
