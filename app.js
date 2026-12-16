@@ -3427,12 +3427,15 @@ let currentLang = "en";
 let activeFilter = "all";
 let searchQuery = "";
 let sortMode = "featured";
+let visibleLimit = 24;
 let savedIds = JSON.parse(localStorage.getItem("dharampur_trip_ids") || "[]");
 let activeModalPlace = null;
 
 const visualCatsEl = document.getElementById("visualCats");
 const filterBar = document.getElementById("filterBar");
 const placesGrid = document.getElementById("placesGrid");
+const loadMoreWrap = document.getElementById("loadMoreWrap");
+const loadMoreBtn = document.getElementById("loadMoreBtn");
 const photoGalleryEl = document.getElementById("photoGallery");
 const heroSearchInput = document.getElementById("heroSearchInput");
 const sortSelect = document.getElementById("sortSelect");
@@ -3504,6 +3507,7 @@ function renderVisualCats() {
     `;
     card.addEventListener("click", () => {
       activeFilter = vc.id;
+      visibleLimit = 24;
       renderVisualCats();
       renderFilters();
       renderCards();
@@ -3521,6 +3525,7 @@ function renderFilters() {
     btn.textContent = f[currentLang];
     btn.addEventListener("click", () => {
       activeFilter = f.id;
+      visibleLimit = 24;
       renderVisualCats();
       renderFilters();
       renderCards();
@@ -3532,15 +3537,17 @@ function renderFilters() {
 function renderCards() {
   const dict = I18N[currentLang];
   const filtered = getFilteredPlaces();
+  const visible = filtered.slice(0, visibleLimit);
   placesGrid.innerHTML = "";
+  const frag = document.createDocumentFragment();
 
-  filtered.forEach((p) => {
+  visible.forEach((p) => {
     const isSaved = savedIds.includes(p.id);
     const card = document.createElement("article");
     card.className = "card";
     card.innerHTML = `
       <div class="card-media" data-open-modal="${p.id}">
-        <img src="${p.images[0]}" alt="${p.name}" loading="lazy" />
+        <img src="${p.images[0]}" alt="${p.name}" loading="lazy" decoding="async" />
         <div class="card-media-badges">
           <span class="tag">${p.badge}</span>
           <span class="tag warm">${dict.bestSeason} ${p.season}</span>
@@ -3575,9 +3582,17 @@ function renderCards() {
       el.addEventListener("click", () => openModal(p));
     });
     card.querySelector("[data-toggle-trip]").addEventListener("click", () => toggleTripId(p.id));
-    placesGrid.appendChild(card);
+    frag.appendChild(card);
   });
 
+  placesGrid.appendChild(frag);
+  if (loadMoreWrap && loadMoreBtn) {
+    const remaining = filtered.length - visible.length;
+    loadMoreWrap.classList.toggle("hidden", remaining <= 0);
+    if (remaining > 0) {
+      loadMoreBtn.textContent = `Show More Places (${remaining} remaining)`;
+    }
+  }
   resultCount.textContent = dict.showing(filtered.length);
   emptyState.classList.toggle("hidden", filtered.length > 0);
 }
@@ -3707,13 +3722,22 @@ function applyLanguage(lang) {
 
 heroSearchInput.addEventListener("input", (e) => {
   searchQuery = e.target.value;
+  visibleLimit = 24;
   renderCards();
 });
 
 sortSelect.addEventListener("change", (e) => {
   sortMode = e.target.value;
+  visibleLimit = 24;
   renderCards();
 });
+
+if (loadMoreBtn) {
+  loadMoreBtn.addEventListener("click", () => {
+    visibleLimit += 24;
+    renderCards();
+  });
+}
 
 document.querySelectorAll(".lang-btn").forEach((btn) => {
   btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
