@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dharampur &amp; Valsad Tourism — Top Places, Photos, Timings &amp; Travel Guide</title>
+  <meta name="description" content="Explore Dharampur &amp; Valsad, Gujarat: Wilson Hills, Lady Wilson Museum, Bilpudi &amp; Shankar Waterfalls, Tithal &amp; Nargol Beaches, Shrimad Rajchandra Ashram, Parnera Fort, and more with photos, timings, fees, and distances." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-mark">DV</span>
+        <div>
+          <strong>Dharampur &amp; Valsad</strong>
+          <small>Gujarat Travel Guide</small>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#categories" data-i18n="navExplore">Categories</a>
+        <a href="#places" data-i18n="navPlaces">Top Places</a>
+        <a href="dharampur/" data-i18n="navDharampurPage">Dharampur Story</a>
+        <a href="#gallery" data-i18n="navGallery">Photo Gallery</a>
+        <a href="#itineraries" data-i18n="navItineraries">Trip Plans</a>
+      </nav>
+      <div class="nav-right">
+        <button id="tripToggleBtn" class="trip-pill" type="button">
+          <span data-i18n="myTrip">Saved Trip</span>
+          <span id="tripCountBadge" class="trip-badge">0</span>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="gu">ગુજ</button>
+          <button class="lang-btn" data-lang="hi">हिंदी</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <span class="eyebrow" data-i18n="eyebrow">South Gujarat • Sahyadri Hills &amp; Arabian Coast</span>
+        <h1 data-i18n="heroTitle">Explore the Best Places in Dharampur &amp; Valsad</h1>
+        <p class="hero-desc" data-i18n="heroDesc">
+          Misty Wilson Hills, cascading monsoon waterfalls in Bilpudi &amp; Kaprada, black-sand sunsets at Tithal Beach, royal heritage at Lady Wilson Museum, and tranquil temples — complete with photos, timings, distances &amp; travel plans.
+        </p>
+
+        <div class="hero-search-bar">
+          <input
+            id="heroSearchInput"
+            type="search"
+            placeholder="Search Wilson Hills, Tithal Beach, Waterfall, Museum..."
+            aria-label="Search destinations"
+          />
+          <a href="#places" class="btn-primary" data-i18n="ctaExplore">Browse 18 Places</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>~750 m</strong>
+            <span data-i18n="statHills">Wilson Hills Altitude</span>
+          </div>
+          <div class="stat">
+            <strong>30–35 km</strong>
+            <span data-i18n="statDist">Valsad to Dharampur</span>
+          </div>
+          <div class="stat">
+            <strong>18 Destinations</strong>
+            <span data-i18n="statPlaces">Hills, Falls, Beaches &amp; Temples</span>
+          </div>
+          <div class="stat">
+            <strong>Jul – Feb</strong>
+            <span data-i18n="statSeason">Monsoon &amp; Winter Best</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Category Explorer (Photo Cards like Holidify / Gujarat Tourism) -->
+    <section id="categories" class="cat-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="catTitle">Explore by Experience</h2>
+            <p data-i18n="catSub">Pick a travel vibe to filter destinations below.</p>
+          </div>
+        </div>
+        <div id="visualCats" class="visual-cats"></div>
+      </div>
+    </section>
+
+    <!-- Main Places Grid -->
+    <section id="places">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="placesTitle">Top Tourist Places Around Dharampur &amp; Valsad</h2>
+            <p data-i18n="placesSub">Real photos, visiting hours, entry fees, and distances at a glance.</p>
+          </div>
+          <div class="controls-right">
+            <select id="sortSelect" aria-label="Sort places">
+              <option value="featured" data-i18n="sortFeatured">Sort: Must-Visit First</option>
+              <option value="monsoon" data-i18n="sortMonsoon">Sort: Monsoon Special</option>
+              <option value="oneday" data-i18n="sortOneDay">Sort: Quick 1-Day Trip</option>
+            </select>
+            <span id="resultCount" class="result-count"></span>
+          </div>
+        </div>
+
+        <div id="filterBar" class="filters" role="group" aria-label="Filter places"></div>
+        <div id="placesGrid" class="grid"></div>
+        <p id="emptyState" class="empty-state hidden" data-i18n="emptyState">
+          No matching places found. Try clearing your search or choosing "All Places".
+        </p>
+      </div>
+    </section>
+
+    <!-- Photo Showcase Gallery -->
+    <section id="gallery" class="alt-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="galleryTitle">Photo Showcase — Dharampur &amp; Valsad</h2>
+            <p data-i18n="gallerySub">Click any photo to view full size and place details.</p>
+          </div>
+        </div>
+        <div id="photoGallery" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- Itineraries -->
+    <section id="itineraries">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="itinTitle">Curated 1-Day &amp; Weekend Itineraries</h2>
+            <p data-i18n="itinSub">Time-tested routes starting from Valsad or Dharampur.</p>
+          </div>
+        </div>
+        <div class="guide-grid">
+          <div class="guide-box">
+            <span class="pill-tag">1-Day Circuit</span>
+            <h3 data-i18n="itin1Title">Wilson Hills, Waterfalls &amp; Town Heritage</h3>
+            <p data-i18n="itin1Body">
+              7:30 AM drive to Wilson Hills (Marble Chhatri &amp; viewpoints) → Monsoon stop at Bilpudi or Shankar Waterfall → Barumal Mahadev Temple → Afternoon visit to Lady Wilson Museum (10:30 AM–5 PM), District Science Centre &amp; Shrimad Rajchandra Ashram.
+            </p>
+          </div>
+          <div class="guide-box">
+            <span class="pill-tag warm">2-Day Weekend</span>
+            <h3 data-i18n="itin2Title">Hills + Coastal Valsad &amp; Udvada</h3>
+            <p data-i18n="itin2Body">
+              Day 1: Lady Wilson Museum, Shrimad Rajchandra Ashram, waterfalls &amp; Wilson Hills sunset. Day 2: Morning trek at Parnera Hill Fort, afternoon at Tadkeshwar Temple &amp; Tithal Beach sunset, or coastal drive to Udvada &amp; Nargol Beach.
+            </p>
+          </div>
+          <div class="guide-box">
+            <span class="pill-tag">Monsoon Road Trip</span>
+            <h3 data-i18n="itin3Title">Kaprada, Vansda &amp; Dang Falls Trail</h3>
+            <p data-i18n="itin3Body">
+              Explore Kaprada’s lush forest canopy ("Cherrapunji of Gujarat"), hidden ghat cascades (Chichozar &amp; Panch Pavli), Vansda National Park forest drive, and continue to Don Hill Station or Gira / Girmal Waterfalls.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Distance Matrix & Practical Guide -->
+    <section id="guide" class="alt-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="guideTitle">Distance Matrix &amp; Essential Travel Info</h2>
+            <p data-i18n="guideSub">Verified distances, connectivity, and seasonal tips.</p>
+          </div>
+        </div>
+
+        <div class="distance-strip">
+          <div class="dist-item"><span>Valsad → Dharampur</span><strong>~30–35 km</strong></div>
+          <div class="dist-item"><span>Dharampur → Wilson Hills</span><strong>~27 km</strong></div>
+          <div class="dist-item"><span>Valsad → Wilson Hills</span><strong>~54–60 km</strong></div>
+          <div class="dist-item"><span>Valsad → Tithal Beach</span><strong>~5 km</strong></div>
+          <div class="dist-item"><span>Dharampur → Tithal Beach</span><strong>~33 km</strong></div>
+          <div class="dist-item"><span>Surat → Wilson Hills</span><strong>~120–130 km</strong></div>
+        </div>
+
+        <div class="guide-grid">
+          <div class="guide-box">
+            <h3 data-i18n="tip1Title">How to Reach</h3>
+            <p data-i18n="tip1Body">
+              Valsad Railway Station (Western Railway Mumbai–Ahmedabad route) is the main railhead. From Valsad, frequent buses, shared jeeps, and taxis connect to Dharampur (~45 min). For Wilson Hills and interior waterfalls, a car or two-wheeler is best.
+            </p>
+          </div>
+          <div class="guide-box">
+            <h3 data-i18n="tip2Title">Best Season to Visit</h3>
+            <p data-i18n="tip2Body">
+              Monsoon (July–October) transforms Wilson Hills, Bilpudi, Kaprada, and Dang into misty green valleys with flowing waterfalls. Winter (November–February) offers clear skies for viewpoints, Parnera trek, museums, and beaches.
+            </p>
+          </div>
+          <div class="guide-box">
+            <h3 data-i18n="tip3Title">Smart Travel Tips</h3>
+            <p data-i18n="tip3Body">
+              Carry cash and drinking water when entering Kaprada or Dang forest roads where mobile network drops. Check Lady Wilson Museum timings (10:30 AM–5 PM) before visiting, wear grip footwear at waterfalls, and respect local tribal &amp; temple etiquette.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Place Detail Modal -->
+  <div id="placeModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <button class="modal-close" type="button" aria-label="Close modal" data-close-modal>&times;</button>
+      <div class="modal-gallery">
+        <img id="modalImg" src="" alt="" />
+        <div id="modalThumbs" class="modal-thumbs"></div>
+        <div class="modal-img-badges">
+          <span id="modalBadge" class="tag"></span>
+          <span id="modalSeason" class="tag warm"></span>
+        </div>
+      </div>
+      <div class="modal-body">
+        <h3 id="modalTitle"></h3>
+        <p id="modalArea" class="card-area"></p>
+
+        <div class="modal-facts">
+          <div class="fact"><small data-i18n="lblTiming">Timings</small><strong id="modalTiming"></strong></div>
+          <div class="fact"><small data-i18n="lblFee">Entry Fee</small><strong id="modalFee"></strong></div>
+          <div class="fact"><small data-i18n="lblDuration">Duration</small><strong id="modalDuration"></strong></div>
+          <div class="fact"><small data-i18n="lblDistance">Distance</small><strong id="modalDistance"></strong></div>
+        </div>
+
+        <p id="modalDesc" class="modal-desc"></p>
+        <h4 data-i18n="highlightsHeading">Top Things to See &amp; Do</h4>
+        <ul id="modalHighlights" class="highlights"></ul>
+
+        <div class="modal-actions">
+          <button id="modalTripBtn" class="btn-secondary" type="button"></button>
+          <a id="modalMapLink" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Trip Planner Drawer -->
+  <aside id="tripDrawer" class="drawer hidden" aria-label="Saved Trip Planner">
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <h3 data-i18n="drawerTitle">Saved Trip Planner</h3>
+          <p id="drawerSub" class="drawer-sub"></p>
+        </div>
+        <button class="drawer-close" type="button" aria-label="Close drawer" data-close-drawer>&times;</button>
+      </div>
+      <div id="tripList" class="trip-list"></div>
+      <div class="drawer-foot">
+        <button id="copyTripBtn" class="btn-primary" type="button" data-i18n="copyTrip">Copy Trip Plan</button>
+        <button id="clearTripBtn" class="btn-secondary" type="button" data-i18n="clearTrip">Clear</button>
+      </div>
+    </div>
+  </aside>
+
+  <footer>
+    <div class="container">
+      <span data-i18n="footerText">Dharampur &amp; Valsad Travel Guide &mdash; dharampur.work.gd</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
